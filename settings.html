@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - NeonSpend</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/utilities.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(255, 255, 255, 0.1);
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked+.slider {
+            background-color: var(--primary);
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(26px);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="flex">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="mb-lg hide-mobile">
+                <h2 class="text-xl font-bold text-primary">NeonSpend</h2>
+            </div>
+
+            <a href="dashboard.html" class="nav-link">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="add-expense.html" class="nav-link">
+                <i class="fas fa-plus-circle"></i>
+                <span>Add Expense</span>
+            </a>
+            <a href="list.html" class="nav-link">
+                <i class="fas fa-list"></i>
+                <span>Expenses</span>
+            </a>
+            <a href="analytics.html" class="nav-link">
+                <i class="fas fa-chart-pie"></i>
+                <span>Analytics</span>
+            </a>
+            <a href="profile.html" class="nav-link">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </a>
+            <a href="settings.html" class="nav-link active">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content" style="width: 100%;">
+            <header class="flex justify-between items-center mb-lg">
+                <div>
+                    <h1 class="text-2xl font-bold">Settings</h1>
+                    <p class="text-muted">Configure application preferences</p>
+                </div>
+                <div class="flex items-center gap-md">
+                    <div class="avatar">AD</div>
+                </div>
+            </header>
+
+            <div class="grid grid-cols-2 gap-md">
+                <!-- Appearance -->
+                <div class="card">
+                    <h3 class="font-bold mb-md"><i class="fas fa-paint-brush mr-sm text-primary"></i> Appearance</h3>
+
+                    <div class="flex justify-between items-center mb-md p-sm rounded"
+                        style="background: rgba(255,255,255,0.02);">
+                        <div>
+                            <p class="font-bold">Dark Mode</p>
+                            <p class="text-xs text-muted">Use dark theme across the app</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="themeToggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Accent Color</label>
+                        <div class="flex gap-sm">
+                            <div
+                                style="width: 30px; height: 30px; border-radius: 50%; background: #8b5cf6; cursor: pointer; border: 2px solid white;">
+                            </div>
+                            <div
+                                style="width: 30px; height: 30px; border-radius: 50%; background: #06b6d4; cursor: pointer;">
+                            </div>
+                            <div
+                                style="width: 30px; height: 30px; border-radius: 50%; background: #ec4899; cursor: pointer;">
+                            </div>
+                            <div
+                                style="width: 30px; height: 30px; border-radius: 50%; background: #10b981; cursor: pointer;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notifications -->
+                <div class="card">
+                    <h3 class="font-bold mb-md"><i class="fas fa-bell mr-sm text-secondary"></i> Notifications</h3>
+
+                    <div class="flex justify-between items-center mb-md p-sm rounded"
+                        style="background: rgba(255,255,255,0.02);">
+                        <div>
+                            <p class="font-bold">Email Alerts</p>
+                            <p class="text-xs text-muted">Receive summaries via email</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="emailNotificationsToggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="flex justify-between items-center mb-md p-sm rounded"
+                        style="background: rgba(255,255,255,0.02);">
+                        <div>
+                            <p class="font-bold">Budget Warnings</p>
+                            <p class="text-xs text-muted">Notify when approaching limits</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="budgetWarningsToggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Localization -->
+                <div class="card">
+                    <h3 class="font-bold mb-md"><i class="fas fa-globe mr-sm text-success"></i> Localization</h3>
+                    <div class="form-group">
+                        <label class="form-label">Language</label>
+                        <select class="form-control">
+                            <option value="en" selected>English (US)</option>
+                            <option value="es">Español</option>
+                            <option value="fr">Français</option>
+                            <option value="de">Deutsch</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Date Format</label>
+                        <select class="form-control">
+                            <option value="mdy" selected>MM/DD/YYYY</option>
+                            <option value="dmy">DD/MM/YYYY</option>
+                            <option value="ymd">YYYY-MM-DD</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Data Management -->
+                <div class="card">
+                    <h3 class="font-bold mb-md"><i class="fas fa-database mr-sm text-danger"></i> Data Management</h3>
+                    <p class="text-sm text-muted mb-md">Manage your personal data and exports.</p>
+
+                    <button class="btn btn-outline btn-block mb-sm" id="settingsExportBtn"><i
+                            class="fas fa-download mr-sm"></i> Export All
+                        Data (CSV)</button>
+                    <button class="btn btn-danger btn-block"><i class="fas fa-trash-alt mr-sm"></i> Delete
+                        Account</button>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script type="module" src="js/index.js"></script>
+</body>
+
+</html>

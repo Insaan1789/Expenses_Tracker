@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeonSpend - Modern Expense Tracker</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/utilities.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at top right, rgba(139, 92, 246, 0.1), transparent 40%),
+                radial-gradient(circle at bottom left, rgba(6, 182, 212, 0.1), transparent 40%);
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 400px;
+            backdrop-filter: blur(10px);
+        }
+
+        .brand-logo {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: var(--spacing-md);
+            display: inline-block;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="hero-section p-md">
+        <div class="card login-card text-center">
+            <div class="brand-logo">NeonSpend</div>
+            <h1 class="text-xl font-bold mb-sm">Welcome Back</h1>
+            <p class="text-muted mb-md">Track your expenses with style.</p>
+
+            <form action="dashboard.html" class="text-left">
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" class="form-control login-email-input" placeholder="you@example.com"
+                        value="demo@neonspend.com">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-control login-password-input" value="password123">
+                </div>
+
+                <div class="flex justify-between items-center mb-md">
+                    <label class="flex items-center gap-sm text-sm text-muted" style="cursor: pointer;">
+                        <input type="checkbox" checked> Remember me
+                    </label>
+                    <a href="#" class="text-sm text-primary">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block mb-sm">Sign In</button>
+                <button type="button" class="btn btn-outline btn-block">Create Account</button>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

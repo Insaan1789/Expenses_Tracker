@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expenses List - NeonSpend</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/utilities.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="flex">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="mb-lg hide-mobile">
+                <h2 class="text-xl font-bold text-primary">NeonSpend</h2>
+            </div>
+
+            <a href="dashboard.html" class="nav-link">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="add-expense.html" class="nav-link">
+                <i class="fas fa-plus-circle"></i>
+                <span>Add Expense</span>
+            </a>
+            <a href="list.html" class="nav-link active">
+                <i class="fas fa-list"></i>
+                <span>Expenses</span>
+            </a>
+            <a href="analytics.html" class="nav-link">
+                <i class="fas fa-chart-pie"></i>
+                <span>Analytics</span>
+            </a>
+            <a href="profile.html" class="nav-link">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </a>
+            <a href="settings.html" class="nav-link">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content" style="width: 100%;">
+            <header class="flex justify-between items-center mb-lg">
+                <div>
+                    <h1 class="text-2xl font-bold">All Expenses</h1>
+                    <p class="text-muted">Manage and view your transaction history</p>
+                </div>
+                <div class="flex items-center gap-md">
+                    <div class="avatar">AD</div>
+                </div>
+            </header>
+
+            <!-- Filters & Search -->
+            <div class="card mb-md">
+                <div class="flex flex-col gap-md">
+                    <div class="flex justify-between items-center" style="flex-wrap: wrap; gap: 1rem;">
+                        <div class="flex items-center gap-sm" style="flex: 1; min-width: 300px;">
+                            <div style="position: relative; width: 100%;">
+                                <i class="fas fa-search"
+                                    style="position: absolute; left: 1rem; top: 0.8rem; color: var(--text-muted);"></i>
+                                <input type="text" class="form-control" id="searchInput"
+                                    placeholder="Search expenses..." style="padding-left: 2.5rem;">
+                            </div>
+                        </div>
+                        <div class="flex gap-sm">
+                            <button class="btn btn-primary" id="addExpenseBtn"><i class="fas fa-plus mr-xs"></i> Add
+                                New</button>
+                            <button class="btn btn-outline" id="exportBtn"><i class="fas fa-file-export mr-xs"></i>
+                                Export</button>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-sm" style="flex-wrap: wrap;">
+                        <select class="form-control" id="filterCategory" style="width: auto; min-width: 150px;">
+                            <option>All Categories</option>
+                            <option>Food</option>
+                            <option>Transport</option>
+                            <option>Utilities</option>
+                        </select>
+                        <select class="form-control" id="filterDate" style="width: auto; min-width: 150px;">
+                            <option>This Month</option>
+                            <option>Last Month</option>
+                            <option>Last 3 Months</option>
+                            <option>This Year</option>
+                        </select>
+                        <select class="form-control" id="filterPayment" style="width: auto; min-width: 150px;">
+                            <option>All Payment Methods</option>
+                            <option>Credit Card</option>
+                            <option>Cash</option>
+                        </select>
+                        <div style="margin-left: auto;" class="flex gap-xs">
+                            <button class="btn btn-outline p-sm" title="Grid View"><i
+                                    class="fas fa-th-large"></i></button>
+                            <button class="btn btn-primary p-sm" title="List View"><i class="fas fa-list"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Expenses Table -->
+            <div class="card">
+                <div class="table-container">
+                    <table class="table expense-table">
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox"></th>
+                                <th>Transaction</th>
+                                <th>Category</th>
+                                <th>Date</th>
+                                <th>Amount</th>
+                                <th>Payment</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="expenseTableBody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <div class="flex justify-between items-center mt-md">
+                    <p class="text-sm text-muted" id="paginationInfo">Showing 1-5 of 42 entries</p>
+                    <div class="flex gap-xs" id="paginationControls">
+                        <button class="btn btn-outline p-sm" disabled>Prev</button>
+                        <button class="btn btn-primary p-sm">1</button>
+                        <button class="btn btn-outline p-sm">2</button>
+                        <button class="btn btn-outline p-sm">3</button>
+                        <button class="btn btn-outline p-sm">Next</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script type="module" src="js/index.js"></script>
+</body>
+
+</html>

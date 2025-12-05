@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Expense - NeonSpend</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/utilities.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .file-upload-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100px;
+            border: 2px dashed rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .file-upload-wrapper:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: rgba(139, 92, 246, 0.05);
+        }
+
+        .file-upload-input {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .tag-input-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            background-color: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-sm);
+        }
+
+        .tag {
+            background: var(--primary);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .tag i {
+            cursor: pointer;
+        }
+
+        .tag-input {
+            background: transparent;
+            border: none;
+            color: white;
+            flex: 1;
+            min-width: 100px;
+            outline: none;
+        }
+
+        /* Toggle Switch */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(255, 255, 255, 0.1);
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked+.slider {
+            background-color: var(--primary);
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(26px);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="flex">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="mb-lg hide-mobile">
+                <h2 class="text-xl font-bold text-primary">NeonSpend</h2>
+            </div>
+
+            <a href="dashboard.html" class="nav-link">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="add-expense.html" class="nav-link active">
+                <i class="fas fa-plus-circle"></i>
+                <span>Add Expense</span>
+            </a>
+            <a href="list.html" class="nav-link">
+                <i class="fas fa-list"></i>
+                <span>Expenses</span>
+            </a>
+            <a href="analytics.html" class="nav-link">
+                <i class="fas fa-chart-pie"></i>
+                <span>Analytics</span>
+            </a>
+            <a href="profile.html" class="nav-link">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </a>
+            <a href="settings.html" class="nav-link">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content" style="width: 100%;">
+            <header class="flex justify-between items-center mb-lg">
+                <div>
+                    <h1 class="text-2xl font-bold">Add New Expense</h1>
+                    <p class="text-muted">Log your spending details</p>
+                </div>
+                <div class="flex items-center gap-md">
+                    <div class="avatar">AD</div>
+                </div>
+            </header>
+
+            <div class="card" style="max-width: 800px; margin: 0 auto;">
+                <form id="addExpenseForm">
+                    <div class="grid grid-cols-2 gap-md">
+                        <div class="form-group">
+                            <label class="form-label">Expense Title</label>
+                            <input type="text" class="form-control expense-title-input" id="expenseTitle"
+                                placeholder="e.g. Grocery Shopping">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Amount</label>
+                            <div style="position: relative;">
+                                <span
+                                    style="position: absolute; left: 1rem; top: 0.75rem; color: var(--text-muted);">$</span>
+                                <input type="number" class="form-control expense-amount-input" id="expenseAmount"
+                                    placeholder="0.00" style="padding-left: 2rem;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-md">
+                        <div class="form-group">
+                            <label class="form-label">Category</label>
+                            <select class="form-control expense-category-select" id="expenseCategory"
+                                style="appearance: none; background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23FFFFFF%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E'); background-repeat: no-repeat; background-position: right 1rem center; background-size: 0.65em auto;">
+                                <option value="" disabled selected>Select Category</option>
+                                <option value="food">Food & Dining</option>
+                                <option value="transport">Transportation</option>
+                                <option value="utilities">Utilities</option>
+                                <option value="entertainment">Entertainment</option>
+                                <option value="shopping">Shopping</option>
+                                <option value="health">Health</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Date</label>
+                            <input type="date" class="form-control expense-date-input" id="expenseDate">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Payment Method</label>
+                        <div class="flex gap-sm">
+                            <label class="card p-sm flex items-center gap-sm"
+                                style="cursor: pointer; border: 1px solid var(--primary); background: rgba(139, 92, 246, 0.1);">
+                                <input type="radio" name="payment" checked style="accent-color: var(--primary);">
+                                <i class="fas fa-credit-card"></i> Credit Card
+                            </label>
+                            <label class="card p-sm flex items-center gap-sm" style="cursor: pointer;">
+                                <input type="radio" name="payment" style="accent-color: var(--primary);">
+                                <i class="fas fa-money-bill-wave"></i> Cash
+                            </label>
+                            <label class="card p-sm flex items-center gap-sm" style="cursor: pointer;">
+                                <input type="radio" name="payment" style="accent-color: var(--primary);">
+                                <i class="fab fa-paypal"></i> PayPal
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Tags</label>
+                        <div class="tag-input-container" id="tagContainer">
+                            <div class="tag">Personal <i class="fas fa-times"></i></div>
+                            <div class="tag">Urgent <i class="fas fa-times"></i></div>
+                            <input type="text" class="tag-input" id="tagInput" placeholder="Add a tag...">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Receipt / Attachment</label>
+                        <div class="file-upload-wrapper">
+                            <input type="file" class="file-upload-input" id="receiptFile">
+                            <div class="flex flex-col items-center">
+                                <i class="fas fa-cloud-upload-alt text-xl mb-xs"></i>
+                                <span>Click or Drag to upload receipt</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Notes</label>
+                        <textarea class="form-control" id="expenseNotes" rows="3"
+                            placeholder="Additional details..."></textarea>
+                    </div>
+
+                    <div class="flex justify-between items-center mb-md p-sm rounded"
+                        style="background: rgba(255,255,255,0.05);">
+                        <div>
+                            <p class="font-bold">Recurring Expense</p>
+                            <p class="text-xs text-muted">Repeat this transaction monthly</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="isRecurring">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="flex gap-sm justify-between mt-lg">
+                        <button type="button" class="btn btn-outline" onclick="history.back()">Cancel</button>
+                        <button type="submit" class="btn btn-primary" style="min-width: 150px;">Save Expense</button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+    <script type="module" src="js/index.js"></script>
+</body>
+
+</html>

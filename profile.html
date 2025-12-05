@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - NeonSpend</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/utilities.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="flex">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="mb-lg hide-mobile">
+                <h2 class="text-xl font-bold text-primary">NeonSpend</h2>
+            </div>
+
+            <a href="dashboard.html" class="nav-link">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="add-expense.html" class="nav-link">
+                <i class="fas fa-plus-circle"></i>
+                <span>Add Expense</span>
+            </a>
+            <a href="list.html" class="nav-link">
+                <i class="fas fa-list"></i>
+                <span>Expenses</span>
+            </a>
+            <a href="analytics.html" class="nav-link">
+                <i class="fas fa-chart-pie"></i>
+                <span>Analytics</span>
+            </a>
+            <a href="profile.html" class="nav-link active">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </a>
+            <a href="settings.html" class="nav-link">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content" style="width: 100%;">
+            <header class="flex justify-between items-center mb-lg">
+                <div>
+                    <h1 class="text-2xl font-bold">My Profile</h1>
+                    <p class="text-muted">Manage your account settings</p>
+                </div>
+                <div class="flex items-center gap-md">
+                    <div class="avatar">AD</div>
+                </div>
+            </header>
+
+            <div class="grid grid-cols-2 gap-md">
+                <!-- Profile Card -->
+                <div class="card text-center">
+                    <div class="flex flex-col items-center mb-md">
+                        <div class="avatar avatar-lg mb-sm">AD</div>
+                        <h2 class="font-bold text-xl">Alex Doe</h2>
+                        <p class="text-muted">alex.doe@example.com</p>
+                        <span class="badge badge-success mt-sm">Pro Member</span>
+                    </div>
+                    <button class="btn btn-outline btn-sm">Change Avatar</button>
+                </div>
+
+                <!-- Personal Info Form -->
+                <div class="card">
+                    <h3 class="font-bold mb-md">Personal Information</h3>
+                    <form>
+                        <div class="form-group">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="profileName" value="Alex Doe">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="profileEmail" value="alex.doe@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone Number</label>
+                            <input type="tel" class="form-control" id="profilePhone" value="+1 (555) 123-4567">
+                        </div>
+                        <button class="btn btn-primary" id="saveProfileBtn">Save Changes</button>
+                    </form>
+                </div>
+
+                <!-- Preferences -->
+                <div class="card">
+                    <h3 class="font-bold mb-md">Financial Preferences</h3>
+                    <form>
+                        <div class="form-group">
+                            <label class="form-label">Currency</label>
+                            <select class="form-control" id="settingsCurrency">
+                                <option value="USD" selected>USD ($)</option>
+                                <option value="EUR">EUR (€)</option>
+                                <option value="GBP">GBP (£)</option>
+                                <option value="JPY">JPY (¥)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Monthly Budget Limit</label>
+                            <div style="position: relative;">
+                                <span
+                                    style="position: absolute; left: 1rem; top: 0.75rem; color: var(--text-muted);">$</span>
+                                <input type="number" class="form-control" id="settingsBudget" value="2000"
+                                    style="padding-left: 2rem;">
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" id="saveSettingsBtn">Update Preferences</button>
+                    </form>
+                </div>
+
+                <!-- Security -->
+                <div class="card">
+                    <h3 class="font-bold mb-md">Security</h3>
+                    <form>
+                        <div class="form-group">
+                            <label class="form-label">Current Password</label>
+                            <input type="password" class="form-control" placeholder="••••••••">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">New Password</label>
+                            <input type="password" class="form-control" placeholder="New password">
+                        </div>
+                        <button class="btn btn-outline">Change Password</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script type="module" src="js/index.js"></script>
+</body>
+
+</html>
